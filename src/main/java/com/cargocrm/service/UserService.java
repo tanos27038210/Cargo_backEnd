@@ -92,7 +92,7 @@ public class UserService {
 
         if (updatedUser.getEmail().equals(currentEmail)) {
             if (request.isActive() != null && !request.isActive()) {
-                throw new UserDeactivateException("You can`t deactivate your own account");
+                throw new UserDeactivateException("You can't deactivate your own account");
             }
             if (request.role() != null && !request.role().equals(updatedUser.getRole())) {
                 throw new UserDeactivateException("You cannot change your own role");
@@ -114,7 +114,7 @@ public class UserService {
         User user = findUserOrThrow(id);
 
         if (user.getEmail().equals(currentAdminEmail)) {
-            throw new UserDeactivateException("You can`t deactivate your own account");
+            throw new UserDeactivateException("You can't deactivate your own account");
         }
         user.setActive(false);
 

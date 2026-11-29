@@ -7,26 +7,26 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record OrderUpdateRequest(
-        @NotBlank(message = "origin address can`t be empty")
-        @Size(max = 100, message = "origin address can`t be more than 100 characters")
+        @NotBlank(message = "origin address can't be empty")
+        @Size(max = 100, message = "origin address can't be more than 100 characters")
         String originAddress,
 
-        @NotBlank(message = "destination address can`t be empty")
-        @Size(max = 100, message = "destination address can`t be more than 100 characters")
+        @NotBlank(message = "destination address can't be empty")
+        @Size(max = 100, message = "destination address can't be more than 100 characters")
         String destinationAddress,
 
-        @NotNull(message = "delivery type can`t be empty")
+        @NotNull(message = "delivery type can't be empty")
         DeliveryType deliveryType,
 
-        @DecimalMin(value = "0.0", message = "price can`t be negative")
-        @NotNull(message = "price can`t be empty")
+        @DecimalMin(value = "0.0", message = "price can't be negative")
+        @NotNull(message = "price can't be empty")
         @Digits(integer = 8, fraction = 2, message = "price format is invalid")
         BigDecimal price,
 
-        @NotNull(message = "expected delivery date can`t be empty")
+        @NotNull(message = "expected delivery date can't be empty")
         LocalDate expectedDeliveryDate,
 
-        @Size(max = 250, message = "notes can`t be more than 250 characters")
+        @Size(max = 250, message = "notes can't be more than 250 characters")
         String notes
 ) {
 }

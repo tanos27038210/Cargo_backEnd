@@ -12,7 +12,7 @@ public record UserResponse(
         Role role,
         Boolean isActive,
         LocalDateTime createdAt,
-        LocalDateTime updateAt
+        LocalDateTime updatedAt
 ) {
     public static UserResponse from(User user) {
         return new UserResponse(
