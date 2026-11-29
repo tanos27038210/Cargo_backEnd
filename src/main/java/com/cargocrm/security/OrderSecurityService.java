@@ -28,4 +28,18 @@ public class OrderSecurityService {
             throw new AccessDeniedException("You can only update your own orders");
         }
     }
+
+    public void checkCanViewMessages(Order order) {
+        User currentUser = currentUserService.getCurrentUser();
+
+        if (currentUser.getRole() == Role.ADMIN) {
+            return;
+        }
+
+        Long orderManagerId = order.getManager().getId();
+
+        if (!orderManagerId.equals(currentUser.getId())) {
+            throw new AccessDeniedException("You can only view messages of your own orders");
+        }
+    }
 }

@@ -27,14 +27,11 @@ public class DashboardService {
 
     private final OrderRepository orderRepository;
     private final CurrentUserService currentUserService;
-    private final UserService userService;
 
     public DashboardService(OrderRepository orderRepository,
-                            CurrentUserService currentUserService,
-                            UserService userService) {
+                            CurrentUserService currentUserService) {
         this.orderRepository = orderRepository;
         this.currentUserService = currentUserService;
-        this.userService = userService;
     }
 
     public DashboardSummaryResponse getSummary() {

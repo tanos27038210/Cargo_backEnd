@@ -54,7 +54,7 @@ public class MessageService {
 
     public List<MessageResponse> getMessages(Long orderId) {
         Order order = findOrderOrThrow(orderId);
-        orderSecurityService.checkCanModify(order);
+        orderSecurityService.checkCanViewMessages(order);
         return messageRepository.findByOrderIdOrderByIdAsc(orderId)
                 .stream()
                 .map(MessageResponse::from)
