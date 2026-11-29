@@ -92,10 +92,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(InvalidStatusTransitionException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleInvalidStatusTransitionException(InvalidStatusTransitionException ex) {
         return ErrorResponse.of(
-                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.CONFLICT.value(),
                 "INVALID_STATUS_TRANSITION",
                 ex.getMessage()
         );
