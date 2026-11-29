@@ -106,7 +106,7 @@ public class OrderService {
 
         OrderStatus status = order.getStatus();
         if (status == OrderStatus.DELIVERED || status == OrderStatus.CANCELLED) {
-            throw new ConflictException("Order in status " + status + " can`t be modified");
+            throw new ConflictException("Order in status " + status + " can't be modified");
         }
 
         order.setOriginAddress(updateRequest.originAddress());
@@ -140,7 +140,7 @@ public class OrderService {
         boolean isRequiresAdmin = StatusTransitions.requiresAdmin(oldStatus, newStatus);
 
         if (!isCanTransition && !isRequiresAdmin) {
-            throw new InvalidStatusTransitionException(String.format("Can`t change order status %s to %s", oldStatus, newStatus));
+            throw new InvalidStatusTransitionException(String.format("Can't change order status %s to %s", oldStatus, newStatus));
         }
 
         order.setStatus(newStatus);
