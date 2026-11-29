@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 public record StatusHistoryResponse(
         Long id,
-        OrderStatus olStatus,
+        OrderStatus oldStatus,
         OrderStatus newStatus,
         String changedByName,
         String comment,

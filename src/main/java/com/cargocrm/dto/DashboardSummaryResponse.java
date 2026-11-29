@@ -12,7 +12,7 @@ public record DashboardSummaryResponse(
         long activeOrders,
         long overdueOrders,
         Map<OrderStatus, Long> ordersByStatus,
-        List<OrderResponse> recentOrdersList,
-        List<OrderResponse> overdueOrderList
+        List<OrderResponse> recentOrders,
+        List<OrderResponse> overdueOrdersList
 ) {
 }
