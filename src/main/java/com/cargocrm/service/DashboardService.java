@@ -53,10 +53,10 @@ public class DashboardService {
         long cancelledOrders = byStatus.get(OrderStatus.CANCELLED);
         long activeOrders = totalOrders - deliveredOrders - cancelledOrders;
 
-        Specification<Order> overdueOrders = owned.and(OrderSpecification.overdue(today));
-        long overdueCount = orderRepository.count(overdueOrders);
+        Specification<Order> overdueSpec = owned.and(OrderSpecification.overdue(today));
+        long overdueOrdersCount = orderRepository.count(overdueSpec);
 
-        List<OrderResponse> recentOrdersList = orderRepository.findAll(owned,
+        List<OrderResponse> recentOrders = orderRepository.findAll(owned,
                         PageRequest.of(
                                 0,
                                 LIST_SIZE,
@@ -65,7 +65,7 @@ public class DashboardService {
                 .map(OrderResponse::from)
                 .getContent();
 
-        List<OrderResponse> overdueOrderList = orderRepository.findAll(overdueOrders,
+        List<OrderResponse> overdueOrders = orderRepository.findAll(overdueSpec,
                         PageRequest.of(
                                 0,
                                 LIST_SIZE,
@@ -79,10 +79,10 @@ public class DashboardService {
                 deliveredOrders,
                 cancelledOrders,
                 activeOrders,
-                overdueCount,
+                overdueOrdersCount,
                 byStatus,
-                recentOrdersList,
-                overdueOrderList
+                recentOrders,
+                overdueOrders
         );
     }
 }
