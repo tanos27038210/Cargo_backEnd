@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.util.Arrays;
 import java.util.List;
 
 @RestControllerAdvice
@@ -52,7 +54,29 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorResponse handleHttpMessageNotReadableException() {
+    public ErrorResponse handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
+        Throwable cause = ex.getCause();
+
+        if (cause instanceof InvalidFormatException invalidFormat &&
+                invalidFormat.getTargetType() != null &&
+                invalidFormat.getTargetType().isEnum()
+        ) {
+            String allowedValues = Arrays.toString(invalidFormat.getTargetType().getEnumConstants());
+            String fieldName = invalidFormat.getPath().isEmpty()
+                    ? null : invalidFormat.getPath().getLast().getPropertyName();
+                 if (fieldName == null) {
+                     fieldName = invalidFormat.getTargetType().getSimpleName();
+                 }
+
+            return ErrorResponse.of(
+                    HttpStatus.BAD_REQUEST.value(),
+                    "INVALID_ENUM_VALUE",
+                    "Invalid enum value",
+                    List.of(
+                            new ErrorResponse.FieldErrorDetail(fieldName, "Allowed values: " + allowedValues)
+                    )
+            );
+        }
         return ErrorResponse.of(
                 HttpStatus.BAD_REQUEST.value(),
                 "MALFORMED_REQUEST",
